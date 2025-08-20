@@ -1,15 +1,15 @@
-# Enhanced Postiz Application Project
+# Postiz - Facebook & Instagram Management Platform
 
 ## Repository Description
-Fully configure and enhance the Postiz application with complete social media integrations, AI-powered multimedia generation, Grok trending analysis, and competition monitoring.
+Specialized social media management platform focused exclusively on Facebook and Instagram, featuring AI-powered content generation, advanced scheduling, analytics, and automated posting capabilities.
 
 ## Project Architecture
-- **Base Framework**: Postiz (NestJS backend + Next.js frontend)
-- **Monorepo Structure**: NX workspace with multiple apps
-- **Database**: PostgreSQL with Prisma ORM
-- **Cache**: Redis for job queues and session management
-- **AI Integration**: OpenAI API with bypass for credit charging
-- **Queue System**: BullMQ for background job processing
+- **Frontend**: React + TypeScript with Vite
+- **Backend**: Express.js + TypeScript
+- **Database**: PostgreSQL with Drizzle ORM
+- **AI Integration**: OpenAI API (GPT-4o, DALL-E 3) and Grok AI
+- **Platform Focus**: Facebook and Instagram exclusively
+- **Deployment**: Replit environment with hot reloading
 
 ## Enhanced Features Plan
 
@@ -25,10 +25,11 @@ Fully configure and enhance the Postiz application with complete social media in
 - **Competition Monitoring**: Track competitor activity and performance
 - **Market Intelligence**: Automated insights and recommendations
 
-### 3. Social Media Integrations
-- **Platforms Supported**: X/Twitter, Instagram, LinkedIn, Facebook, TikTok, YouTube, Discord, Mastodon, Bluesky
-- **Advanced Scheduling**: Smart timing based on audience analytics
-- **Cross-Platform Optimization**: Content adaptation per platform
+### 3. Facebook & Instagram Integration
+- **Facebook Features**: Business Pages, Timeline Posts, Stories, Facebook Reels, Advanced Analytics, Audience Insights
+- **Instagram Features**: Photos & Videos, Stories, Instagram Reels, IGTV, Shopping Tags, Creator Tools
+- **Advanced Scheduling**: Smart timing based on Meta's audience analytics
+- **Platform Optimization**: Content adaptation specifically for Facebook and Instagram algorithms
 
 ### 4. Enterprise Functionality
 - **Analytics Dashboard**: Comprehensive performance metrics

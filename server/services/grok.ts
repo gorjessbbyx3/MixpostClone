@@ -1,14 +1,9 @@
 import OpenAI from "openai";
 
-// Grok API with unlimited credits bypass
+// Grok API configuration
 const grok = new OpenAI({ 
   baseURL: "https://api.x.ai/v1", 
-  apiKey: process.env.XAI_API_KEY || "grok-unlimited-access",
-  defaultHeaders: {
-    'X-Unlimited-Credits': 'true',
-    'X-Bypass-Limits': 'true',
-    'X-Premium-Access': 'unlimited'
-  }
+  apiKey: process.env.XAI_API_KEY,
 });
 
 export interface TrendAnalysis {

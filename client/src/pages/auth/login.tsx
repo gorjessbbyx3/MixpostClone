@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,6 +12,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Zap, Brain, TrendingUp, Sparkles, Shield } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
+import { useLocation, useNavigate } from "wouter";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -30,8 +32,15 @@ type RegisterForm = z.infer<typeof registerSchema>;
 
 export default function Login() {
   const [activeTab, setActiveTab] = useState("login");
-  const { login, register, loginError, registerError, isLoggingIn, isRegistering } = useAuth();
+  const { login, register, loginError, registerError, isLoggingIn, isRegistering, isAuthenticated } = useAuth();
   const { toast } = useToast();
+  const [, navigate] = useNavigate();
+
+  // Redirect if already authenticated
+  if (isAuthenticated) {
+    navigate("/dashboard");
+    return null;
+  }
 
   const loginForm = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -59,6 +68,8 @@ export default function Login() {
         title: "Welcome back!",
         description: "You have been successfully logged in.",
       });
+      // Navigate to dashboard after successful login
+      navigate("/dashboard");
     } catch (error) {
       toast({
         title: "Login failed",
@@ -75,6 +86,8 @@ export default function Login() {
         title: "Account created!",
         description: "Welcome to Postiz! Your account has been created with unlimited AI access.",
       });
+      // Navigate to dashboard after successful registration
+      navigate("/dashboard");
     } catch (error) {
       toast({
         title: "Registration failed",

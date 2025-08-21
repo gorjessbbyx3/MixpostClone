@@ -12,7 +12,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Zap, Brain, TrendingUp, Sparkles, Shield } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
-import { useLocation, useNavigate } from "wouter";
+import { useLocation } from "wouter";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -34,7 +34,7 @@ export default function Login() {
   const [activeTab, setActiveTab] = useState("login");
   const { login, register, loginError, registerError, isLoggingIn, isRegistering, isAuthenticated } = useAuth();
   const { toast } = useToast();
-  const [, navigate] = useNavigate();
+  const [, navigate] = useLocation();
 
   // Redirect if already authenticated
   if (isAuthenticated) {
